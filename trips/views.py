@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+
 from django.conf import settings
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
@@ -14,8 +16,8 @@ from rest_framework.views import APIView
 
 from stations.models import FuelStation
 from trips import plan_store, services
-from trips.planner import plan_trip
-from trips.serializers import RoutePlanRequestSerializer, route_plan_response
+from trips.planner import plan_id_for, plan_trip, resolve_locations
+from trips.serializers import RoutePlanRequestSerializer, cached_response, route_plan_response
 
 ROUTE_RESPONSES = {
     200: OpenApiResponse(OpenApiTypes.OBJECT, description="Route, fuel stops, total fuel cost, assumptions, meta"),
@@ -59,13 +61,24 @@ class RoutePlanView(APIView):
         return self._plan(request.query_params)
 
     def _plan(self, data) -> Response:
+        started = time.perf_counter()
         serializer = RoutePlanRequestSerializer(data=data)
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
-        trip = plan_trip(data["start"], data["finish"], data["stop_cost_usd"])
-        map_url = self.request.build_absolute_uri(reverse("route-map", args=[trip.plan_id]))
-        body = route_plan_response(trip, map_url)
-        plan_store.save(trip.plan_id, body)  # the map page reads it from here: no second routing call
+        budget = services.new_call_budget()
+        start, finish = resolve_locations(data["start"], data["finish"], budget)
+        timings = {"locations": round((time.perf_counter() - started) * 1000, 1)}
+
+        plan_id = plan_id_for(start, finish, data["stop_cost_usd"], services.station_index().version)
+        stored = plan_store.load(plan_id)
+        if stored is not None:  # same trip asked before: no routing call at all (spec 07)
+            timings["total"] = round((time.perf_counter() - started) * 1000, 1)
+            body = cached_response(stored, budget.calls, timings)
+        else:
+            trip = plan_trip(start, finish, data["stop_cost_usd"], budget, started, timings)
+            map_url = self.request.build_absolute_uri(reverse("route-map", args=[trip.plan_id]))
+            body = route_plan_response(trip, map_url)
+            plan_store.save(trip.plan_id, body)  # serves repeats and the map page
         if not data["include_geometry"]:
             body = {key: value for key, value in body.items() if key != "route"}
         return Response(body)

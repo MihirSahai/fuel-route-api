@@ -7,6 +7,7 @@ them converts exactly to distance along the Earth's surface.
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 from decimal import Decimal
 
@@ -61,6 +62,8 @@ class StationIndex:
         self.lat = np.array([s.lat for s in stations], dtype=float)
         self.lng = np.array([s.lng for s in stations], dtype=float)
         self.xyz = to_unit_vectors(self.lat, self.lng) if stations else np.empty((0, 3))
+        fingerprint = "|".join(f"{s.opis_id}:{s.price_per_gallon}:{s.lat:.5f}:{s.lng:.5f}" for s in stations)
+        self.version = hashlib.sha256(fingerprint.encode()).hexdigest()[:10]  # changes when the data does
 
     @classmethod
     def from_database(cls) -> StationIndex:

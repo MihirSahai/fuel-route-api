@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 from django.conf import settings
+from django.core.cache import cache
 
 from stations.city_locator import CityLocator
 from stations.price_file import merge_stations, read_price_rows
@@ -11,6 +12,14 @@ from trips.highways import station_highways
 from trips.routing import OsrmProvider
 
 FIXTURES = Path(__file__).parent / "fixtures"
+
+
+@pytest.fixture(autouse=True)
+def empty_cache():
+    """Each test starts with an empty cache, so no test is served another test's stored answer."""
+    cache.clear()
+    yield
+    cache.clear()
 
 
 @pytest.fixture(scope="session")

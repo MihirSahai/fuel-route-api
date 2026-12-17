@@ -187,6 +187,8 @@ def route_plan_response(trip: TripPlan, map_url: str) -> dict:
             "routing_provider": trip.route.provider,
             "routing_profile": trip.route.profile,
             "candidate_stations": trip.candidate_count,
+            "cache_hit": False,
+            "route_cache_hit": trip.route_cache_hit,
             "timings_ms": trip.timings_ms,
         },
         "route": _route_geojson(trip, start, finish, stops),
@@ -203,3 +205,23 @@ def _route_geojson(trip: TripPlan, start: dict, finish: dict, stops: list[dict])
         "profile": trip.route.profile,
     }
     return route_feature_collection(lat, lng, start, finish, stops, properties)
+
+
+def cached_response(stored: dict, calls: list, timings_ms: dict[str, float]) -> dict:
+    """A stored answer served again (spec 07, R2): this request's calls and timings, the original kept."""
+    first = stored["meta"]
+    meta = {
+        **first,
+        "cache_hit": True,
+        "external_api_calls": len(calls),
+        "external_calls": [
+            {"service": c.service, "purpose": c.purpose, "duration_ms": c.duration_ms, "outcome": c.outcome}
+            for c in calls
+        ],
+        "timings_ms": timings_ms,
+        "first_computed": {
+            "external_api_calls": first["external_api_calls"],
+            "timings_ms": first["timings_ms"],
+        },
+    }
+    return {**stored, "meta": meta}

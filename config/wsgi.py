@@ -14,3 +14,9 @@ from django.core.wsgi import get_wsgi_application
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
 application = get_wsgi_application()
+
+# Load stations and offline place data now, not on the first request (spec 07). runserver and
+# production WSGI servers both import this module at start-up; tests and manage.py commands don't.
+from trips.services import warm_up  # noqa: E402
+
+warm_up()

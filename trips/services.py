@@ -2,19 +2,67 @@
 
 from __future__ import annotations
 
+import hashlib
+import logging
+import time
 from functools import cache
 
 import requests
 from django.conf import settings
+from django.core.cache import cache as django_cache
+from django.db import DatabaseError
 
 from stations.city_locator import CityLocator
 from trips.corridor import StationIndex
 from trips.errors import StationsNotLoaded
 from trips.external_calls import CallBudget
-from trips.geocoding import NominatimGeocoder, OnlineGeocoder, OpenRouteServiceGeocoder
+from trips.geocoding import GeocodeResult, NominatimGeocoder, OnlineGeocoder, OpenRouteServiceGeocoder
 from trips.locations import LocationResolver
-from trips.routing import FallbackRouter, OpenRouteServiceProvider, OsrmProvider, RoutingProvider
+from trips.routing import FallbackRouter, LatLng, OpenRouteServiceProvider, OsrmProvider, Route, RoutingProvider
 from trips.us_boundary import us_boundary
+
+logger = logging.getLogger("trips")
+_NOT_FOUND = "not-found"
+
+
+def _cache_key(prefix: str, text: str) -> str:
+    return f"{prefix}:{hashlib.sha256(text.encode()).hexdigest()[:24]}"
+
+
+class CachedRouter:
+    """Remembers routes by start and finish (spec 07, R3). A cache hit makes no external call."""
+
+    def __init__(self, inner: FallbackRouter) -> None:
+        self.inner = inner
+        self.providers = inner.providers
+
+    def route(self, start: LatLng, finish: LatLng, budget: CallBudget) -> Route:
+        names = ",".join(f"{p.name}/{p.profile}" for p in self.providers)
+        key = _cache_key("route", f"{start[0]:.5f},{start[1]:.5f}|{finish[0]:.5f},{finish[1]:.5f}|{names}")
+        cached = django_cache.get(key)
+        if cached is not None:
+            return cached
+        route = self.inner.route(start, finish, budget)
+        django_cache.set(key, route, timeout=settings.ROUTE_CACHE_SECONDS)
+        return route
+
+
+class CachedGeocoder:
+    """Remembers online lookups by their text (spec 07, R4): found for 30 days, not found for an hour."""
+
+    def __init__(self, inner: OnlineGeocoder) -> None:
+        self.inner = inner
+        self.name = inner.name
+
+    def geocode(self, text: str, budget: CallBudget) -> GeocodeResult | None:
+        key = _cache_key("geocode", f"{self.name}|{' '.join(text.lower().split())}")
+        cached = django_cache.get(key)
+        if cached is not None:
+            return None if cached == _NOT_FOUND else cached
+        result = self.inner.geocode(text, budget)
+        timeout = settings.GEOCODE_CACHE_SECONDS if result else 3600
+        django_cache.set(key, result if result is not None else _NOT_FOUND, timeout=timeout)
+        return result
 
 
 @cache
@@ -28,21 +76,21 @@ def _timeout() -> tuple[float, float]:
 
 
 @cache
-def router() -> FallbackRouter:
+def router() -> CachedRouter:
     providers: list[RoutingProvider] = []
     if settings.ORS_API_KEY:
         providers.append(
             OpenRouteServiceProvider(settings.ORS_API_KEY, settings.ORS_BASE_URL, http_session(), _timeout())
         )
     providers.append(OsrmProvider(settings.OSRM_BASE_URL, http_session(), _timeout()))
-    return FallbackRouter(providers)
+    return CachedRouter(FallbackRouter(providers))
 
 
 @cache
 def location_resolver() -> LocationResolver:
     geocoder: OnlineGeocoder | None = None
     if settings.ONLINE_GEOCODING_ENABLED:
-        geocoder = (
+        geocoder = CachedGeocoder(
             OpenRouteServiceGeocoder(settings.ORS_API_KEY, settings.ORS_BASE_URL, http_session(), _timeout())
             if settings.ORS_API_KEY
             else NominatimGeocoder(http_session(), _timeout())
@@ -79,3 +127,18 @@ def routing_providers_description() -> str:
 
 def new_call_budget() -> CallBudget:
     return CallBudget(settings.MAX_EXTERNAL_CALLS)
+
+
+def warm_up() -> None:
+    """Load everything a request needs before the first one arrives (spec 07, R1). Never raises."""
+    started = time.perf_counter()
+    try:
+        location_resolver()
+        router()
+        stations = len(station_index())
+    except (StationsNotLoaded, DatabaseError) as error:
+        logger.warning("Started without fuel stations (%s). Run: python manage.py load_fuel_stations", error)
+        return
+    logger.info(
+        "Ready: %d stations and offline place data loaded in %.0f ms", stations, (time.perf_counter() - started) * 1000
+    )

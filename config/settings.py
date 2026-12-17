@@ -30,6 +30,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "django.middleware.gzip.GZipMiddleware",  # a coast-to-coast answer is ~78 KB, ~20 KB gzipped
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -112,11 +113,18 @@ LOGGING = {
 }
 
 # --- Map and caching (specs 06 and 07) ---
-CACHES = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-        "LOCATION": "fuel-route",
-        "OPTIONS": {"MAX_ENTRIES": 500},
+# In-process memory by default (nothing to install). Set REDIS_URL (and `pip install redis`) to share
+# the cache between server processes.
+if REDIS_URL := os.environ.get("REDIS_URL", "").strip():
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL}}
+else:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "fuel-route",
+            "OPTIONS": {"MAX_ENTRIES": 300},
+        }
     }
-}
-PLAN_CACHE_SECONDS = 24 * 3600  # how long a plan's map_url keeps working
+PLAN_CACHE_SECONDS = 24 * 3600  # answers, and how long a plan's map_url keeps working
+ROUTE_CACHE_SECONDS = 7 * 24 * 3600  # roads change slowly
+GEOCODE_CACHE_SECONDS = 30 * 24 * 3600

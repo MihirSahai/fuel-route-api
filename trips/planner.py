@@ -11,7 +11,7 @@ from django.conf import settings
 from stations.geo import haversine_miles
 from trips import services
 from trips.corridor import RouteGeometry, find_candidates, foreign_countries_on_route
-from trips.external_calls import ExternalCall
+from trips.external_calls import CallBudget, ExternalCall
 from trips.locations import ResolvedLocation
 from trips.optimizer import FuelPlan, NoFuelInRange, StopOption, plan_fuel
 from trips.routing import Route
@@ -34,16 +34,32 @@ class TripPlan:
     countries_crossed: list[str]
     external_calls: list[ExternalCall]
     timings_ms: dict[str, float] = field(default_factory=dict)
+    route_cache_hit: bool = False
 
 
-def plan_id_for(start: ResolvedLocation, finish: ResolvedLocation, stop_cost_usd: float) -> str:
-    key = f"{start.lat:.5f},{start.lng:.5f}|{finish.lat:.5f},{finish.lng:.5f}|{stop_cost_usd:g}"
+def plan_id_for(start: ResolvedLocation, finish: ResolvedLocation, stop_cost_usd: float, data_version: str) -> str:
+    """Same trip + same stop cost + same station data -> same ID (used by the answer cache and map URL)."""
+    key = f"{start.lat:.5f},{start.lng:.5f}|{finish.lat:.5f},{finish.lng:.5f}|{stop_cost_usd:g}|{data_version}"
     return hashlib.sha256(key.encode()).hexdigest()[:12]
 
 
-def plan_trip(start_value: object, finish_value: object, stop_cost_usd: float) -> TripPlan:
-    timings: dict[str, float] = {}
-    started = clock = time.perf_counter()
+def resolve_locations(
+    start_value: object, finish_value: object, budget: CallBudget
+) -> tuple[ResolvedLocation, ResolvedLocation]:
+    resolver = services.location_resolver()
+    return resolver.resolve(start_value, "start", budget), resolver.resolve(finish_value, "finish", budget)
+
+
+def plan_trip(
+    start: ResolvedLocation,
+    finish: ResolvedLocation,
+    stop_cost_usd: float,
+    budget: CallBudget,
+    started: float,
+    timings: dict[str, float],
+) -> TripPlan:
+    """Route, stations along it, cheapest plan. `started` and `timings` carry on the request's clock."""
+    clock = time.perf_counter()
 
     def lap(name: str) -> None:
         nonlocal clock
@@ -51,17 +67,13 @@ def plan_trip(start_value: object, finish_value: object, stop_cost_usd: float) -
         timings[name] = round((now - clock) * 1000, 1)
         clock = now
 
-    budget = services.new_call_budget()
-    resolver = services.location_resolver()
-    start = resolver.resolve(start_value, "start", budget)
-    finish = resolver.resolve(finish_value, "finish", budget)
-    lap("locations")
-
     index = services.station_index()
+    calls_before = len(budget.calls)
     if haversine_miles(start.lat, start.lng, finish.lat, finish.lng) < SAME_PLACE_MILES:
         route = Route([(start.lat, start.lng)], 0.0, 0.0, provider="none", profile="none")
     else:
         route = services.router().route((start.lat, start.lng), (finish.lat, finish.lng), budget)
+    route_cache_hit = route.provider != "none" and len(budget.calls) == calls_before
     lap("routing")
 
     geometry = RouteGeometry.from_route(route)
@@ -84,7 +96,7 @@ def plan_trip(start_value: object, finish_value: object, stop_cost_usd: float) -
     timings["total"] = round((time.perf_counter() - started) * 1000, 1)
 
     return TripPlan(
-        plan_id=plan_id_for(start, finish, stop_cost_usd),
+        plan_id=plan_id_for(start, finish, stop_cost_usd, index.version),
         start=start,
         finish=finish,
         route=route,
@@ -96,6 +108,7 @@ def plan_trip(start_value: object, finish_value: object, stop_cost_usd: float) -
         countries_crossed=countries,
         external_calls=list(budget.calls),
         timings_ms=timings,
+        route_cache_hit=route_cache_hit,
     )
 
 
