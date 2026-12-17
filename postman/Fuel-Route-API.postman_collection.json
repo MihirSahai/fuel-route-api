@@ -1,0 +1,495 @@
+{
+  "info": {
+    "name": "Fuel Route API",
+    "description": "Plans a truck route between two US places with the cheapest fuel stops (500-mile range, 10 mpg). Run the requests in order: request 1 saves the map URL used by request 6, and requests 2 and 3 show the caches.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Plan a trip: New York → Los Angeles",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"total fuel cost = sum of the stops\", () => {",
+              "  const sum = body.fuel_stops.reduce((total, stop) => total + stop.cost_usd, 0);",
+              "  pm.expect(body.summary.total_fuel_cost_usd).to.be.closeTo(sum, 0.001);",
+              "});",
+              "pm.test(\"at most one external call\", () => pm.expect(body.meta.external_api_calls).to.be.at.most(1));",
+              "pm.test(\"needs several fuel stops\", () => pm.expect(body.summary.fuel_stop_count).to.be.at.least(5));",
+              "pm.test(\"shows the cheapest possible bill too\", () => pm.expect(body.summary.cheapest_possible).to.be.an(\"object\"));",
+              "pm.collectionVariables.set(\"map_url\", body.map_url);",
+              "console.log(\"Map:\", body.map_url);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/route/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ]
+        },
+        "description": "Main request. One routing call; open `map_url` from the response in a browser."
+      }
+    },
+    {
+      "name": "2. Same trip again (answered from the cache)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"total fuel cost = sum of the stops\", () => {",
+              "  const sum = body.fuel_stops.reduce((total, stop) => total + stop.cost_usd, 0);",
+              "  pm.expect(body.summary.total_fuel_cost_usd).to.be.closeTo(sum, 0.001);",
+              "});",
+              "pm.test(\"at most one external call\", () => pm.expect(body.meta.external_api_calls).to.be.at.most(1));",
+              "pm.test(\"served from the cache with no external call\", () => {",
+              "  pm.expect(body.meta.cache_hit).to.be.true;",
+              "  pm.expect(body.meta.external_api_calls).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/route/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ]
+        },
+        "description": "Run after request 1: same answer in a few milliseconds, 0 external calls."
+      }
+    },
+    {
+      "name": "3. Cheapest fuel bill (stop_cost_usd = 0)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"total fuel cost = sum of the stops\", () => {",
+              "  const sum = body.fuel_stops.reduce((total, stop) => total + stop.cost_usd, 0);",
+              "  pm.expect(body.summary.total_fuel_cost_usd).to.be.closeTo(sum, 0.001);",
+              "});",
+              "pm.test(\"at most one external call\", () => pm.expect(body.meta.external_api_calls).to.be.at.most(1));",
+              "pm.test(\"no stop cost: more, smaller stops\", () => pm.expect(body.summary.fuel_stop_count).to.be.above(7));",
+              "pm.test(\"reuses the cached route\", () => pm.expect(body.meta.external_api_calls).to.eql(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\",\n  \"stop_cost_usd\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/route/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ]
+        },
+        "description": "The pure cheapest plan, ignoring driver time per stop. Reuses the route cached by request 1."
+      }
+    },
+    {
+      "name": "4. Coordinates, as a GET without the GeoJSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"total fuel cost = sum of the stops\", () => {",
+              "  const sum = body.fuel_stops.reduce((total, stop) => total + stop.cost_usd, 0);",
+              "  pm.expect(body.summary.total_fuel_cost_usd).to.be.closeTo(sum, 0.001);",
+              "});",
+              "pm.test(\"at most one external call\", () => pm.expect(body.meta.external_api_calls).to.be.at.most(1));",
+              "pm.test(\"start resolved from coordinates\", () => pm.expect(body.start.resolved_by).to.eql(\"coordinates\"));",
+              "pm.test(\"no GeoJSON when include_geometry=false\", () => pm.expect(body).to.not.have.property(\"route\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/route/?start=41.8781,-87.6298&finish=Houston, TX&include_geometry=false",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "41.8781,-87.6298"
+            },
+            {
+              "key": "finish",
+              "value": "Houston, TX"
+            },
+            {
+              "key": "include_geometry",
+              "value": "false"
+            }
+          ]
+        },
+        "description": "Chicago coordinates to Houston. Query parameters work as well as a JSON body."
+      }
+    },
+    {
+      "name": "5. Short trip: no fuel needed (Dallas → Houston)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"total fuel cost = sum of the stops\", () => {",
+              "  const sum = body.fuel_stops.reduce((total, stop) => total + stop.cost_usd, 0);",
+              "  pm.expect(body.summary.total_fuel_cost_usd).to.be.closeTo(sum, 0.001);",
+              "});",
+              "pm.test(\"at most one external call\", () => pm.expect(body.meta.external_api_calls).to.be.at.most(1));",
+              "pm.test(\"within one tank: no stops, $0\", () => {",
+              "  pm.expect(body.fuel_stops).to.have.length(0);",
+              "  pm.expect(body.summary.total_fuel_cost_usd).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Dallas, TX\",\n  \"finish\": \"Houston, TX\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/route/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "6. Open the map (no routing call)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "pm.test(\"is the map page\", () => pm.expect(pm.response.text()).to.include(\"leaflet\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{map_url}}",
+          "host": [
+            "{{map_url}}"
+          ]
+        },
+        "description": "The map_url saved by request 1. The page reads the stored plan, so it makes no routing call."
+      }
+    },
+    {
+      "name": "7. Error: start in Canada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400\", () => pm.response.to.have.status(400));",
+              "const error = pm.response.json().error;",
+              "pm.test(\"LOCATION_OUTSIDE_USA on start\", () => {",
+              "  pm.expect(error.code).to.eql(\"LOCATION_OUTSIDE_USA\");",
+              "  pm.expect(error.field).to.eql(\"start\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Toronto, ON\",\n  \"finish\": \"Chicago, IL\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/route/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "8. Error: Hawaii is not reachable by road",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 LOCATION_OUTSIDE_USA\", () => {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error.code).to.eql(\"LOCATION_OUTSIDE_USA\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Chicago, IL\",\n  \"finish\": \"Honolulu, HI\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/route/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "9. Error: finish missing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 INVALID_REQUEST naming the field\", () => {",
+              "  pm.response.to.have.status(400);",
+              "  const error = pm.response.json().error;",
+              "  pm.expect(error.code).to.eql(\"INVALID_REQUEST\");",
+              "  pm.expect(error.details).to.have.property(\"finish\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Chicago, IL\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/route/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "10. Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "pm.test(\"stations loaded\", () => pm.expect(pm.response.json().stations_loaded).to.be.above(6000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health",
+            ""
+          ]
+        },
+        "description": ""
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "map_url",
+      "value": ""
+    }
+  ]
+}
