@@ -4,8 +4,10 @@ import os
 from pathlib import Path
 
 from django.core.management.utils import get_random_secret_key
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")  # optional; real environment variables win
 
 
 def env_bool(name: str, default: bool) -> bool:
@@ -22,6 +24,7 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.staticfiles",
     "stations",
+    "trips",
 ]
 
 MIDDLEWARE = [
@@ -61,3 +64,12 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 DATA_DIR = BASE_DIR / "data"
 FUEL_PRICES_CSV = DATA_DIR / "fuel-prices-for-be-assessment.csv"
 REFERENCE_DATA_DIR = DATA_DIR / "reference"
+
+# --- Routing and locations (spec 02) ---
+ORS_API_KEY = os.environ.get("ORS_API_KEY", "").strip()  # optional: enables OpenRouteService truck routing
+ORS_BASE_URL = os.environ.get("ORS_BASE_URL", "https://api.openrouteservice.org")
+OSRM_BASE_URL = os.environ.get("OSRM_BASE_URL", "https://router.project-osrm.org")
+ONLINE_GEOCODING_ENABLED = env_bool("ONLINE_GEOCODING_ENABLED", True)
+ROUTING_CONNECT_TIMEOUT_SECONDS = float(os.environ.get("ROUTING_CONNECT_TIMEOUT_SECONDS", "5"))
+ROUTING_READ_TIMEOUT_SECONDS = float(os.environ.get("ROUTING_READ_TIMEOUT_SECONDS", "25"))
+MAX_EXTERNAL_CALLS = 3  # the brief: "one call is ideal, two or three is acceptable"
