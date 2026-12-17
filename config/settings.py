@@ -99,6 +99,10 @@ SPECTACULAR_SETTINGS = {
         "for a 500-mile range at 10 mpg, using one external routing call."
     ),
     "VERSION": "1.0.0",
+    # Pinned rather than @latest, so a new Swagger UI release can't break the docs page.
+    "SWAGGER_UI_DIST": "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0",
+    "SWAGGER_UI_FAVICON_HREF": "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/favicon-32x32.png",
+    "SWAGGER_UI_SETTINGS": {"tryItOutEnabled": True, "displayRequestDuration": True, "deepLinking": True},
 }
 LOGGING = {
     "version": 1,
@@ -106,3 +110,13 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "loggers": {"trips": {"handlers": ["console"], "level": "INFO"}},
 }
+
+# --- Map and caching (specs 06 and 07) ---
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "fuel-route",
+        "OPTIONS": {"MAX_ENTRIES": 500},
+    }
+}
+PLAN_CACHE_SECONDS = 24 * 3600  # how long a plan's map_url keeps working

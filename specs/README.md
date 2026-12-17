@@ -18,6 +18,6 @@ Each spec has the same sections: **Context** (which requirement IDs from spec 00
 | 03 | [Stations along the route](03-stations-along-route.md) | Find the stations near the route and where each one sits along it, fast | F3, N2, D-05, D-13 | Verified |
 | 04 | [Fuel optimizer](04-fuel-optimizer.md) | The algorithm, its proof by brute force, detours, gaps in coverage, cost per stop | F3 to F6, D-01, D-06, D-12, T1, T2, T5 | Verified |
 | 05 | [API contract](05-api.md) | Request, response and error shapes, assumptions block, timings | F1 to F7, N2 | Verified |
-| 06 | Map | GeoJSON output and the HTML map page | F7, D-09 | Not started |
+| 06 | [Map](06-map.md) | GeoJSON output and the HTML map page | F7, D-09 | Verified |
 | 07 | Speed and caching | Precomputation, in-memory index, caching, measured numbers | N2, N3 | Not started |
 | 08 | Delivery | README, Postman collection, Loom script, final clean-clone check, submission | N4, DL1 to DL3 | Not started |

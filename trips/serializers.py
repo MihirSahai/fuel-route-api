@@ -9,6 +9,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from trips.corridor import CORRIDOR_MILES, HIGHWAY_MATCH_MILES, CandidateStop
+from trips.geojson import route_feature_collection
 from trips.locations import ResolvedLocation
 from trips.optimizer import FuelPlan
 from trips.planner import TripPlan
@@ -57,6 +58,11 @@ class RoutePlanRequestSerializer(serializers.Serializer):
         min_value=0,
         max_value=500,
         help_text="Charged per stop while choosing stops (driver time). Default 10; 0 = cheapest fuel bill.",
+    )
+    include_geometry = serializers.BooleanField(
+        required=False,
+        default=True,
+        help_text="Include the route as GeoJSON (about 75 KB coast to coast). The map_url works either way.",
     )
 
     def validate(self, attrs):
@@ -127,7 +133,7 @@ def _notes(trip: TripPlan) -> list[str]:
     return notes
 
 
-def route_plan_response(trip: TripPlan) -> dict:
+def route_plan_response(trip: TripPlan, map_url: str) -> dict:
     plan = trip.plan
     gallons = plan.total_gallons_purchased
     summary = {
@@ -148,12 +154,14 @@ def route_plan_response(trip: TripPlan) -> dict:
             "fuel_stop_count": len(trip.cheapest.stops),
             "note": f"Ignoring the ${trip.stop_cost_usd:g} stop cost. Send stop_cost_usd=0 to get this plan.",
         }
+    start, finish, stops = _location(trip.start), _location(trip.finish), _stops(plan)
     return {
         "plan_id": trip.plan_id,
-        "start": _location(trip.start),
-        "finish": _location(trip.finish),
+        "map_url": map_url,
+        "start": start,
+        "finish": finish,
         "summary": summary,
-        "fuel_stops": _stops(plan),
+        "fuel_stops": stops,
         "assumptions": {
             "tank_range_miles": settings.TANK_RANGE_MILES,
             "miles_per_gallon": settings.MILES_PER_GALLON,
@@ -181,4 +189,17 @@ def route_plan_response(trip: TripPlan) -> dict:
             "candidate_stations": trip.candidate_count,
             "timings_ms": trip.timings_ms,
         },
+        "route": _route_geojson(trip, start, finish, stops),
     }
+
+
+def _route_geojson(trip: TripPlan, start: dict, finish: dict, stops: list[dict]) -> dict:
+    lat, lng = trip.geometry.lat, trip.geometry.lng
+    if len(lat) < 2:  # start == finish: a LineString needs two positions
+        lat, lng = lat.repeat(2), lng.repeat(2)
+    properties = {
+        "distance_miles": round(trip.geometry.total_miles, 1),
+        "provider": trip.route.provider,
+        "profile": trip.route.profile,
+    }
+    return route_feature_collection(lat, lng, start, finish, stops, properties)

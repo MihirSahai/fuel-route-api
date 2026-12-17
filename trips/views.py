@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 from django.conf import settings
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import render
+from django.urls import reverse
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiExample, OpenApiParameter, OpenApiResponse, extend_schema
 from rest_framework.request import Request
@@ -10,7 +13,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from stations.models import FuelStation
-from trips import services
+from trips import plan_store, services
 from trips.planner import plan_trip
 from trips.serializers import RoutePlanRequestSerializer, route_plan_response
 
@@ -48,6 +51,7 @@ class RoutePlanView(APIView):
             OpenApiParameter("start", str, required=True, description='"City, ST" or "lat,lng"'),
             OpenApiParameter("finish", str, required=True, description='"City, ST" or "lat,lng"'),
             OpenApiParameter("stop_cost_usd", float, required=False, description="Default 10; 0 = cheapest fuel"),
+            OpenApiParameter("include_geometry", bool, required=False, description="Default true"),
         ],
         responses=ROUTE_RESPONSES,
     )
@@ -59,7 +63,20 @@ class RoutePlanView(APIView):
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
         trip = plan_trip(data["start"], data["finish"], data["stop_cost_usd"])
-        return Response(route_plan_response(trip))
+        map_url = self.request.build_absolute_uri(reverse("route-map", args=[trip.plan_id]))
+        body = route_plan_response(trip, map_url)
+        plan_store.save(trip.plan_id, body)  # the map page reads it from here: no second routing call
+        if not data["include_geometry"]:
+            body = {key: value for key, value in body.items() if key != "route"}
+        return Response(body)
+
+
+def route_map(request: HttpRequest, plan_id: str) -> HttpResponse:
+    """Interactive map of a plan computed earlier. Makes no external call of its own."""
+    plan = plan_store.load(plan_id)
+    if plan is None:
+        return render(request, "trips/map_expired.html", {"plan_id": plan_id}, status=404)
+    return render(request, "trips/route_map.html", {"plan": plan})
 
 
 class HealthView(APIView):
