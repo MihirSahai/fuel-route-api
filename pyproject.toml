@@ -1,0 +1,19 @@
+[project]
+name = "fuel-route-api"
+version = "0.1.0"
+description = "Django API: cheapest fuel stops along a US truck route"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "DJ"]
+ignore = ["SIM905"]  # allow "AL AK AZ ...".split() for long constant lists
