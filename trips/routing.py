@@ -14,9 +14,18 @@ import requests
 from trips import polyline
 from trips.errors import CallBudgetExceeded, NoRouteFound, RoutingUnavailable
 from trips.external_calls import CallBudget
+from trips.highways import route_highways
 
 METERS_PER_MILE = 1609.344
 LatLng = tuple[float, float]
+
+
+@dataclass(frozen=True, slots=True)
+class RoadStretch:
+    """From points[start_index] onwards (until the next stretch) the route is on these highways."""
+
+    start_index: int
+    highways: frozenset[str]
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,6 +35,7 @@ class Route:
     duration_hours: float
     provider: str
     profile: str
+    stretches: tuple[RoadStretch, ...] = ()  # empty if the provider gave no highway names
 
 
 class RoutingProvider(Protocol):
@@ -46,7 +56,8 @@ class OsrmProvider:
     def route(self, start: LatLng, finish: LatLng, budget: CallBudget) -> Route:
         coordinates = f"{start[1]:.6f},{start[0]:.6f};{finish[1]:.6f},{finish[0]:.6f}"
         url = f"{self.base_url}/route/v1/{self.profile}/{coordinates}"
-        params = {"overview": "full", "geometries": "polyline6", "steps": "false"}
+        # steps=true gives each stretch's highway ref (spec 03); its geometries make up the full route
+        params = {"overview": "false", "geometries": "polyline6", "steps": "true"}
         with budget.call(self.name, "route"):
             try:
                 response = self.session.get(url, params=params, timeout=self.timeout)
@@ -61,13 +72,30 @@ class OsrmProvider:
                 raise NoRouteFound("No road route connects the start and finish.")
             if response.status_code != 200 or code != "Ok":
                 raise RoutingUnavailable(f"OSRM routing server error (HTTP {response.status_code}, {code}).")
+        return self.parse(body)
+
+    @classmethod
+    def parse(cls, body: dict) -> Route:
         best = body["routes"][0]
+        points: list[LatLng] = []
+        stretches: list[RoadStretch] = []
+        steps = [step for leg in best.get("legs", []) for step in leg.get("steps", [])]
+        for step in steps:
+            geometry = polyline.decode(step["geometry"], precision=6)
+            if points and geometry and geometry[0] == points[-1]:
+                geometry = geometry[1:]  # each step starts where the previous one ended
+            if geometry:
+                stretches.append(RoadStretch(len(points), route_highways(step.get("ref", ""))))
+                points.extend(geometry)
+        if not points and "geometry" in best:  # a response requested with overview geometry instead of steps
+            points = polyline.decode(best["geometry"], precision=6)
         return Route(
-            points=polyline.decode(best["geometry"], precision=6),
+            points=points,
             distance_miles=best["distance"] / METERS_PER_MILE,
             duration_hours=best["duration"] / 3600,
-            provider=self.name,
-            profile=self.profile,
+            provider=cls.name,
+            profile=cls.profile,
+            stretches=tuple(stretches),
         )
 
 
@@ -88,7 +116,8 @@ class OpenRouteServiceProvider:
         url = f"{self.base_url}/v2/directions/{self.profile}/geojson"
         payload = {
             "coordinates": [[start[1], start[0]], [finish[1], finish[0]]],
-            "instructions": False,
+            "instructions": True,  # step names carry highway refs (spec 03)
+            "instruction_format": "text",
             "radiuses": [self.SNAP_RADIUS_METERS, self.SNAP_RADIUS_METERS],
         }
         headers = {"Authorization": self.api_key, "Content-Type": "application/json"}
@@ -108,14 +137,26 @@ class OpenRouteServiceProvider:
                 raise RoutingUnavailable(
                     f"OpenRouteService error (HTTP {response.status_code}): {error.get('message') or body}"
                 )
+        return self.parse(body)
+
+    @classmethod
+    def parse(cls, body: dict) -> Route:
         feature = body["features"][0]
-        summary = feature["properties"]["summary"]
+        properties = feature["properties"]
+        summary = properties.get("summary", {})
+        stretches = [
+            RoadStretch(step["way_points"][0], route_highways(step.get("name", "")))
+            for segment in properties.get("segments", [])
+            for step in segment.get("steps", [])
+            if step.get("way_points")
+        ]
         return Route(
             points=[(lat, lng) for lng, lat, *_ in feature["geometry"]["coordinates"]],
             distance_miles=summary.get("distance", 0.0) / METERS_PER_MILE,
             duration_hours=summary.get("duration", 0.0) / 3600,
-            provider=self.name,
-            profile=self.profile,
+            provider=cls.name,
+            profile=cls.profile,
+            stretches=tuple(sorted(stretches, key=lambda stretch: stretch.start_index)),
         )
 
 

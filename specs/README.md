@@ -15,7 +15,7 @@ Each spec has the same sections: **Context** (which requirement IDs from spec 00
 | 00 | [Problem statement](00-problem.md) | What we are solving, the data, decisions, traps, priorities | all | Agreed |
 | 01 | [Data](01-data.md) | Import the CSV: clean, deduplicate, drop Canada, place each station on the map offline | F8, D-02, D-03, D-04 | Verified |
 | 02 | [Routing and locations](02-routing-and-locations.md) | Turn inputs into coordinates offline, the one routing call, provider fallback, call counting | F1, F2, N3, D-07, D-08, D-10, D-11 | Verified |
-| 03 | Stations along the route | Find the stations near the route and where each one sits along it, fast | F3, N2, D-05 | Not started |
+| 03 | [Stations along the route](03-stations-along-route.md) | Find the stations near the route and where each one sits along it, fast | F3, N2, D-05, D-13 | Verified |
 | 04 | Fuel optimizer | The algorithm, its proof by brute force, detours, gaps in coverage | F3 to F6, D-01, D-06, D-12, T1, T2, T5 | Not started |
 | 05 | API contract | Request, response and error shapes, assumptions block, timings | F1 to F7, N2 | Not started |
 | 06 | Map | GeoJSON output and the HTML map page | F7, D-09 | Not started |
