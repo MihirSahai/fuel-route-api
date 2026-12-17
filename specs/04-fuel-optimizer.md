@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Verified (all acceptance tests pass). Default stop cost awaiting Mihir's OK |
+| **Status** | Verified (all acceptance tests pass). $10 default stop cost agreed |
 | **Serves** | F3, F4, F5, F6, D-01, D-05, D-06, D-12, traps T1, T2, T5, T6 (spec 00) |
 | **Last updated** | 2026-12-18 |
 

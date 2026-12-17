@@ -23,6 +23,8 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
     "django.contrib.staticfiles",
+    "rest_framework",
+    "drf_spectacular",
     "stations",
     "trips",
 ]
@@ -80,3 +82,27 @@ MILES_PER_GALLON = 10.0  # the brief: "10 miles per gallon"
 # Charged per stop while choosing stops (about 15 minutes of driver time), so the plan doesn't stop to
 # save a few cents. Not part of the fuel cost reported. A request may override it; 0 = cheapest fuel bill.
 DEFAULT_STOP_COST_USD = float(os.environ.get("DEFAULT_STOP_COST_USD", "10"))
+
+# --- API (spec 05) ---
+REST_FRAMEWORK = {
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_AUTHENTICATION_CLASSES": [],  # public demo API
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
+    "UNAUTHENTICATED_USER": None,
+    "EXCEPTION_HANDLER": "trips.api_errors.api_exception_handler",
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Fuel Route API",
+    "DESCRIPTION": (
+        "Plans a truck route between two places in the contiguous USA and picks the cheapest fuel stops "
+        "for a 500-mile range at 10 mpg, using one external routing call."
+    ),
+    "VERSION": "1.0.0",
+}
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"trips": {"handlers": ["console"], "level": "INFO"}},
+}

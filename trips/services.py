@@ -8,6 +8,8 @@ import requests
 from django.conf import settings
 
 from stations.city_locator import CityLocator
+from trips.corridor import StationIndex
+from trips.errors import StationsNotLoaded
 from trips.external_calls import CallBudget
 from trips.geocoding import NominatimGeocoder, OnlineGeocoder, OpenRouteServiceGeocoder
 from trips.locations import LocationResolver
@@ -50,6 +52,29 @@ def location_resolver() -> LocationResolver:
         us_boundary(settings.REFERENCE_DATA_DIR),
         geocoder,
     )
+
+
+_station_index: StationIndex | None = None
+
+
+def station_index() -> StationIndex:
+    """All stations in memory, built on first use and kept for the life of the process."""
+    global _station_index
+    if _station_index is None:
+        index = StationIndex.from_database()
+        if len(index) == 0:  # not cached, so loading stations later works without a restart
+            raise StationsNotLoaded("No fuel stations loaded. Run: python manage.py load_fuel_stations")
+        _station_index = index
+    return _station_index
+
+
+def reset_station_index() -> None:
+    global _station_index
+    _station_index = None
+
+
+def routing_providers_description() -> str:
+    return " then ".join(f"{p.name} ({p.profile})" for p in router().providers)
 
 
 def new_call_budget() -> CallBudget:

@@ -7,15 +7,18 @@ class TripError(Exception):
     status = 400
     code = "BAD_REQUEST"
 
-    def __init__(self, message: str, field: str | None = None) -> None:
+    def __init__(self, message: str, field: str | None = None, details: dict | None = None) -> None:
         super().__init__(message)
         self.message = message
         self.field = field
+        self.details = details
 
-    def as_dict(self) -> dict[str, str]:
-        body = {"code": self.code, "message": self.message}
+    def as_dict(self) -> dict:
+        body: dict = {"code": self.code, "message": self.message}
         if self.field:
             body["field"] = self.field
+        if self.details:
+            body["details"] = self.details
         return body
 
 
@@ -48,3 +51,8 @@ class GeocodingUnavailable(TripError):
 
 class CallBudgetExceeded(RoutingUnavailable):
     code = "EXTERNAL_CALL_BUDGET_EXCEEDED"
+
+
+class StationsNotLoaded(TripError):
+    status = 503
+    code = "STATIONS_NOT_LOADED"

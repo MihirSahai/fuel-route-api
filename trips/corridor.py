@@ -112,6 +112,10 @@ class RouteGeometry:
     def total_miles(self) -> float:
         return float(self.miles[-1]) if len(self.miles) else 0.0
 
+    def point_at_mile(self, mile: float) -> tuple[float, float]:
+        i = int(np.clip(np.searchsorted(self.miles, mile), 0, len(self.miles) - 1))
+        return float(self.lat[i]), float(self.lng[i])
+
     def highways_near(self, mile: float, window: float) -> frozenset[str]:
         """Highways the route uses between mile - window and mile + window."""
         if not self.stretch_highways:
