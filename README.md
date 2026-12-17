@@ -11,7 +11,7 @@ A Django API that plans a truck trip between two places in the USA and picks **w
 
 ## Quick start
 
-Python 3.12 or newer. No API key needed.
+Python 3.12 or newer (tested on 3.12 and 3.13). No API key needed. Setup takes under a minute.
 
 ```bash
 git clone https://github.com/MihirSahai/fuel-route-api.git
@@ -50,8 +50,8 @@ The response (abridged):
 
 ```json
 {
-  "plan_id": "78a209d93335",
-  "map_url": "http://127.0.0.1:8000/api/v1/route/78a209d93335/map/",
+  "plan_id": "8c073798bd60",
+  "map_url": "http://127.0.0.1:8000/api/v1/route/8c073798bd60/map/",
   "summary": {
     "total_distance_miles": 2810.5, "fuel_stop_count": 6,
     "total_fuel_cost_usd": 709.19, "total_gallons_purchased": 231.048, "average_price_per_gallon_usd": 3.069,
@@ -63,9 +63,9 @@ The response (abridged):
      "mile_marker": 396.1, "on_route_highway": true, "price_per_gallon_usd": 3.059,
      "fuel_on_arrival_gallons": 10.386, "gallons_purchased": 35.705, "cost_usd": 109.22, "purchase": "buy_to_next_stop"}
   ],
-  "assumptions": {"tank_range_miles": 500, "miles_per_gallon": 10, "start_fuel": "full", "stop_cost_usd": 10},
+  "assumptions": {"tank_range_miles": 500.0, "miles_per_gallon": 10.0, "start_fuel": "full", "stop_cost_usd": 10.0},
   "meta": {"external_api_calls": 1, "cache_hit": false, "routing_provider": "osrm",
-           "timings_ms": {"locations": 0.1, "routing": 1210.4, "stations_along_route": 19.5, "optimizer": 21.6, "total": 1252.0}},
+           "timings_ms": {"locations": 0.2, "routing": 1075.4, "stations_along_route": 15.4, "optimizer": 25.4, "total": 1116.4}},
   "route": {"type": "FeatureCollection", "features": ["route line, start, finish and each stop as GeoJSON"]}
 }
 ```

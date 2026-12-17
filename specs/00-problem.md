@@ -152,8 +152,8 @@ With under three days, the order is:
 
 ## 10. Done means
 
-- [ ] Every row of section 3 passes its "Accepted when" check.
-- [ ] Every decision in section 6 is marked Decided and appears in the README and in `assumptions`.
-- [ ] Traps T1 to T6 each have a test.
-- [ ] A fresh clone on another machine (or a clean folder) runs and answers a New York → Los Angeles request with exactly 1 external call.
+- [x] Every row of section 3 passes its "Accepted when" check (specs 01 to 07, 173 tests).
+- [x] Every decision in section 6 is Decided or Adopted, and appears in the README and in `assumptions`.
+- [x] Traps T1 to T6 each have a test: T1 `test_carries_cheap_fuel_past_an_expensive_station` and the brute-force tests, T2 `test_detour_is_paid_for`, T3 `test_response_has_geojson_in_lng_lat_order`, T4 `test_duplicate_station_merged_with_mean_price`, T5 `test_gap_longer_than_the_range_is_reported`, T6 `test_new_york_to_los_angeles` (total = sum of stops).
+- [x] A fresh clone runs and answers New York → Los Angeles with exactly 1 external call (spec 08).
 - [ ] Loom recorded at 5:00 or less and submitted with the repo link before the deadline.

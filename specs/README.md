@@ -20,4 +20,4 @@ Each spec has the same sections: **Context** (which requirement IDs from spec 00
 | 05 | [API contract](05-api.md) | Request, response and error shapes, assumptions block, timings | F1 to F7, N2 | Verified |
 | 06 | [Map](06-map.md) | GeoJSON output and the HTML map page | F7, D-09 | Verified |
 | 07 | [Speed and caching](07-speed-and-caching.md) | Warm start, answer/route/geocoder caches, gzip, measured numbers | N2, N3 | Verified |
-| 08 | Delivery | README, Postman collection, Loom script, final clean-clone check, submission | N4, DL1 to DL3 | Not started |
+| 08 | [Delivery](08-delivery.md) | README, Postman collection, Loom script, final clean-clone check, submission | N4, DL1 to DL3 | Built; Loom and submission pending |
