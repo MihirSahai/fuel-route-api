@@ -1,0 +1,714 @@
+{
+ "AL|eastaboga": {
+  "lat": 33.605937,
+  "lng": -86.021359,
+  "label": "Eastaboga, Calhoun County, Alabama, 36260, United States"
+ },
+ "AL|fackler": {
+  "lat": 34.792583,
+  "lng": -85.909977,
+  "label": "Fackler, Jackson County, Alabama, United States"
+ },
+ "AL|irvington": {
+  "lat": 30.506862,
+  "lng": -88.233892,
+  "label": "Irvington, Mobile County Commission District 3, Mobile County, Alabama, 36568, United States"
+ },
+ "AL|knoxville": {
+  "lat": 32.992347,
+  "lng": -87.790567,
+  "label": "Knoxville, Greene County, Alabama",
+  "corrected_by_hand": "The geocoder picked a same-name town elsewhere in the state; the station is on I-20/I-59 exit 52"
+ },
+ "AR|hot springs national park": {
+  "lat": 34.529071,
+  "lng": -93.03014,
+  "label": "Hot Springs National Park, Hot Springs, Garland County, Arkansas, United States"
+ },
+ "AR|west helena": {
+  "lat": 34.544012,
+  "lng": -90.642619,
+  "label": "West Helena, Helena-West Helena, Phillips County, Arkansas, 72390, United States"
+ },
+ "AZ|dewey": {
+  "lat": 34.529755,
+  "lng": -112.242115,
+  "label": "Dewey, Prescott Valley, Yavapai County, Arizona, 86329, United States"
+ },
+ "AZ|willow beach": {
+  "lat": 35.86978,
+  "lng": -114.660065,
+  "label": "Willow Beach, Mohave County, Arizona, United States"
+ },
+ "CO|canon city": {
+  "lat": 38.442251,
+  "lng": -105.23488,
+  "label": "Ca\u00f1on City, Fremont County, Colorado, 81212, United States"
+ },
+ "CO|dumont": {
+  "lat": 39.764689,
+  "lng": -105.600337,
+  "label": "Dumont, Clear Creek County, Colorado, 80436, United States"
+ },
+ "CT|milldale": {
+  "lat": 41.566137,
+  "lng": -72.899967,
+  "label": "Milldale, Southington, Capitol Planning Region, Connecticut, 06467, United States"
+ },
+ "FL|mc alpin": {
+  "lat": 30.139632,
+  "lng": -82.944064,
+  "label": "Mc Alpin Road, McAlpin, Suwannee County, Florida, 32062, United States"
+ },
+ "FL|saint johns": {
+  "lat": 29.903228,
+  "lng": -81.414547,
+  "label": "Saint Johns County, Florida, United States"
+ },
+ "FL|summerfield": {
+  "lat": 29.008592,
+  "lng": -82.034809,
+  "label": "Summerfield, Marion County, Florida, 34492, United States"
+ },
+ "GA|ellabell": {
+  "lat": 32.123537,
+  "lng": -81.485667,
+  "label": "Ellabell, Bryan County, Georgia, United States"
+ },
+ "GA|ellenwood": {
+  "lat": 33.61011,
+  "lng": -84.287978,
+  "label": "Ellenwood, Clayton County, Georgia, 30273, United States"
+ },
+ "GA|fortson": {
+  "lat": 33.377891,
+  "lng": -84.288812,
+  "label": "Fortson, Hampton, Henry County, Georgia, 30284, United States"
+ },
+ "GA|midland": {
+  "lat": 32.574861,
+  "lng": -84.827152,
+  "label": "Midland, Columbus, Muscogee County, Georgia, 31820, United States"
+ },
+ "GA|rabun gap": {
+  "lat": 34.957214,
+  "lng": -83.386454,
+  "label": "Rabun Gap, Rabun County, Georgia, 30568, United States"
+ },
+ "GA|rising fawn": {
+  "lat": 34.760079,
+  "lng": -85.531076,
+  "label": "Rising Fawn, Dade County, Georgia, United States"
+ },
+ "IL|edwards": {
+  "lat": 38.410254,
+  "lng": -88.058436,
+  "label": "Edwards County, Illinois, United States"
+ },
+ "IN|grovertown": {
+  "lat": 41.375043,
+  "lng": -86.504734,
+  "label": "Grovertown, Starke County, Indiana, United States"
+ },
+ "IN|saint croix": {
+  "lat": 38.223953,
+  "lng": -86.586339,
+  "label": "Saint Croix, Perry County, Indiana, 47576, United States"
+ },
+ "KY|glendale": {
+  "lat": 37.601728,
+  "lng": -85.905519,
+  "label": "Glendale, Hardin County, Kentucky, 42740, United States"
+ },
+ "KY|isom": {
+  "lat": 37.187876,
+  "lng": -82.898772,
+  "label": "Isom, Letcher County, Kentucky, 41824, United States"
+ },
+ "KY|middlesboro": {
+  "lat": 36.607297,
+  "lng": -83.714332,
+  "label": "Middlesboro, Bell County, Kentucky, United States"
+ },
+ "KY|pendleton": {
+  "lat": 38.691461,
+  "lng": -84.368914,
+  "label": "Pendleton County, Kentucky, United States"
+ },
+ "KY|waddy": {
+  "lat": 38.137015,
+  "lng": -85.074398,
+  "label": "Waddy, Shelby County, Kentucky, 40076, United States"
+ },
+ "LA|bethany": {
+  "lat": 32.373768,
+  "lng": -94.037965,
+  "label": "Bethany, Caddo Parish, Louisiana, 71007, United States"
+ },
+ "MA|bridgewater": {
+  "lat": 41.990221,
+  "lng": -70.975443,
+  "label": "Bridgewater, Plymouth County, Massachusetts, United States"
+ },
+ "MA|newton lower falls": {
+  "lat": 42.3258,
+  "lng": -71.256341,
+  "label": "Newton Lower Falls, Newton, Middlesex County, Massachusetts, 02462, United States"
+ },
+ "MA|north billerica": {
+  "lat": 42.585262,
+  "lng": -71.287764,
+  "label": "North Billerica, Billerica, Middlesex County, Massachusetts, 01862, United States"
+ },
+ "MA|north oxford": {
+  "lat": 42.150095,
+  "lng": -71.868405,
+  "label": "North Oxford, Oxford, Worcester County, Massachusetts, 01537, United States"
+ },
+ "MD|curtis bay": {
+  "lat": 39.225219,
+  "lng": -76.590031,
+  "label": "Curtis Bay, Baltimore, Maryland, United States"
+ },
+ "MD|hunt valley": {
+  "lat": 39.492261,
+  "lng": -76.658953,
+  "label": "Hunt Valley, Cockeysville, Baltimore County, Maryland, 21031, United States"
+ },
+ "MD|millersville": {
+  "lat": 39.059554,
+  "lng": -76.648022,
+  "label": "Millersville, Glen Burnie, Anne Arundel County, Maryland, 21054, United States"
+ },
+ "MD|newburg": {
+  "lat": 38.377348,
+  "lng": -76.953305,
+  "label": "Newburg, Charles County, Maryland, 20664, United States"
+ },
+ "MD|nottingham": {
+  "lat": 39.199275,
+  "lng": -76.637189,
+  "label": "Nottingham, Ferndale, Anne Arundel County, Maryland, 21062, United States"
+ },
+ "MD|westover": {
+  "lat": 38.124011,
+  "lng": -75.706317,
+  "label": "Westover, Somerset County, Maryland, 21890, United States"
+ },
+ "MI|casco": {
+  "lat": 42.752532,
+  "lng": -82.671584,
+  "label": "Casco Township, Saint Clair County, Michigan, 48064, United States"
+ },
+ "MI|middleton": {
+  "lat": 43.183366,
+  "lng": -84.708889,
+  "label": "Middleton, Fulton Township, Gratiot County, Michigan, 48856, United States"
+ },
+ "MI|new boston": {
+  "lat": 42.162541,
+  "lng": -83.402989,
+  "label": "New Boston, Huron Charter Township, Wayne County, Michigan, 48111, United States"
+ },
+ "MI|newport": {
+  "lat": 42.002267,
+  "lng": -83.308542,
+  "label": "Newport, Berlin Charter Township, Monroe County, Michigan, 48166, United States"
+ },
+ "MI|ottawa lake": {
+  "lat": 41.764152,
+  "lng": -83.749387,
+  "label": "Ottawa Lake, Whiteford Township, Monroe County, Michigan, 49267, United States"
+ },
+ "MI|sawyer": {
+  "lat": 41.885321,
+  "lng": -86.589467,
+  "label": "Sawyer, Chikaming Township, Berrien County, Michigan, 49125, United States"
+ },
+ "MI|smiths creek": {
+  "lat": 42.913919,
+  "lng": -82.603808,
+  "label": "Smiths Creek, Saint Clair County, Michigan, United States"
+ },
+ "MO|bois d arc": {
+  "lat": 37.256438,
+  "lng": -93.507696,
+  "label": "Bois D'Arc, Greene County, Missouri, United States"
+ },
+ "MO|ridgedale": {
+  "lat": 36.503954,
+  "lng": -93.223792,
+  "label": "Ridgedale, Taney County, Missouri, 65739, United States"
+ },
+ "MO|taylor": {
+  "lat": 39.938101,
+  "lng": -91.523766,
+  "label": "Taylor, Marion County, Missouri, 63471, United States"
+ },
+ "MS|belden": {
+  "lat": 34.310383,
+  "lng": -88.788389,
+  "label": "Belden, Tupelo, Lee County, Mississippi, 38826, United States"
+ },
+ "MS|lawrence": {
+  "lat": 31.512975,
+  "lng": -90.12054,
+  "label": "Lawrence County, Mississippi, United States"
+ },
+ "MT|milltown": {
+  "lat": 46.871295,
+  "lng": -113.881719,
+  "label": "Milltown, Missoula County, Montana, 59851, United States"
+ },
+ "NC|candler": {
+  "lat": 35.544436,
+  "lng": -82.683803,
+  "label": "Candler, Buncombe County, North Carolina, 28715, United States"
+ },
+ "NC|hamptonville": {
+  "lat": 36.098468,
+  "lng": -80.760345,
+  "label": "Hamptonville, Yadkin County, North Carolina, 27020, United States"
+ },
+ "NC|linwood": {
+  "lat": 35.750694,
+  "lng": -80.317831,
+  "label": "Linwood, Davidson County, North Carolina, United States"
+ },
+ "NC|supply": {
+  "lat": 34.017672,
+  "lng": -78.267499,
+  "label": "Supply, Brunswick County, North Carolina, United States"
+ },
+ "NC|winnabow": {
+  "lat": 34.149337,
+  "lng": -78.093605,
+  "label": "Winnabow, Brunswick County, North Carolina, 28479, United States"
+ },
+ "ND|grassy butte": {
+  "lat": 47.392514,
+  "lng": -103.247966,
+  "label": "Grassy Butte, McKenzie County, North Dakota, 58634, United States"
+ },
+ "NH|west chesterfield": {
+  "lat": 42.904248,
+  "lng": -72.515645,
+  "label": "West Chesterfield, Chesterfield, Cheshire County, New Hampshire, 03466, United States"
+ },
+ "NJ|elizabethport": {
+  "lat": 40.650103,
+  "lng": -74.187089,
+  "label": "Elizabethport, Elizabeth, Union County, New Jersey, 07206, United States"
+ },
+ "NJ|fairfield": {
+  "lat": 40.883724,
+  "lng": -74.306872,
+  "label": "Fairfield, Essex County, New Jersey, 07004, United States"
+ },
+ "NJ|monroe township": {
+  "lat": 40.335756,
+  "lng": -74.433446,
+  "label": "Monroe Township, Middlesex County, New Jersey, 08831, United States"
+ },
+ "NM|casa blanca": {
+  "lat": 35.046318,
+  "lng": -107.471394,
+  "label": "Casa Blanca, Paraje, Cibola County, New Mexico, 87007, United States"
+ },
+ "NM|clines corners": {
+  "lat": 35.009498,
+  "lng": -105.66918,
+  "label": "Clines Corners, Torrance County, New Mexico, 87070, United States"
+ },
+ "NM|pueblo of acoma": {
+  "lat": 34.89606,
+  "lng": -107.581975,
+  "label": "Pueblo of Acoma Historical Marker, Acoma Pueblo, Cibola County, New Mexico, United States"
+ },
+ "NM|tinnie": {
+  "lat": 33.370556,
+  "lng": -105.226367,
+  "label": "Tinnie, Lincoln County, New Mexico, 88351, United States"
+ },
+ "NV|jean": {
+  "lat": 35.778857,
+  "lng": -115.324382,
+  "label": "Jean, Clark County, Nevada, 89026, United States"
+ },
+ "NV|moapa": {
+  "lat": 36.667365,
+  "lng": -114.584977,
+  "label": "Moapa, Clark County, Nevada, 89025, United States"
+ },
+ "NY|castle creek": {
+  "lat": 42.227575,
+  "lng": -75.918253,
+  "label": "Castle Creek, Town of Chenango, Broome County, New York, 13744, United States"
+ },
+ "NY|gansevoort": {
+  "lat": 43.196205,
+  "lng": -73.651397,
+  "label": "Gansevoort, Town of Northumberland, Saratoga County, New York, 12831, United States"
+ },
+ "NY|glenmont": {
+  "lat": 42.604802,
+  "lng": -73.769566,
+  "label": "Glenmont, Bethlehem Center, Town of Bethlehem, Albany County, New York, 12077, United States"
+ },
+ "NY|harpursville": {
+  "lat": 42.178412,
+  "lng": -75.62463,
+  "label": "Harpursville, Town of Colesville, Broome County, New York, 13787, United States"
+ },
+ "NY|hogansburg": {
+  "lat": 44.973936,
+  "lng": -74.663242,
+  "label": "Hogansburg, Town of Bombay, Franklin County, New York, 13655, United States"
+ },
+ "NY|irving": {
+  "lat": 42.567559,
+  "lng": -79.112817,
+  "label": "Irving, Sunset Bay, Town of Hanover, Chautauqua County, New York, 14081, United States"
+ },
+ "NY|lewis": {
+  "lat": 44.318369,
+  "lng": -73.581246,
+  "label": "Lewis town, Essex County, New York (US Census)",
+  "corrected_by_hand": "The geocoder picked a same-name town elsewhere in the state; the station is on I-87 exit 32"
+ },
+ "NY|new hampton": {
+  "lat": 41.409866,
+  "lng": -74.411744,
+  "label": "New Hampton, Town of Wawayanda, Orange County, New York, 10558, United States"
+ },
+ "NY|west coxsackie": {
+  "lat": 42.36064,
+  "lng": -73.816792,
+  "label": "West Coxsackie, Village of Coxsackie, Town of Coxsackie, Greene County, New York, 12051, United States"
+ },
+ "OH|alvada": {
+  "lat": 41.050332,
+  "lng": -83.401869,
+  "label": "Alvada, Big Spring Township, Seneca County, Ohio, 44802, United States"
+ },
+ "OH|diamond": {
+  "lat": 41.098946,
+  "lng": -81.022871,
+  "label": "Diamond, Palmyra Township, Portage County, Ohio, 44429, United States"
+ },
+ "OH|north jackson": {
+  "lat": 41.100127,
+  "lng": -80.857174,
+  "label": "North Jackson, Jackson Township, Mahoning County, Ohio, 44451, United States"
+ },
+ "OK|pryor": {
+  "lat": 36.308428,
+  "lng": -95.316914,
+  "label": "Pryor Creek, Mayes County, Oklahoma, United States"
+ },
+ "OK|s coffeyville": {
+  "lat": 36.994525,
+  "lng": -95.620255,
+  "label": "South Coffeyville, Nowata County, Oklahoma, United States"
+ },
+ "PA|blakeslee": {
+  "lat": 41.092513,
+  "lng": -75.592668,
+  "label": "Blakeslee, Tobyhanna Township, Monroe County, Pennsylvania, 18610, United States"
+ },
+ "PA|breezewood": {
+  "lat": 39.999012,
+  "lng": -78.240422,
+  "label": "Breezewood, East Providence Township, Bedford County, Pennsylvania, 15533, United States"
+ },
+ "PA|brogue": {
+  "lat": 39.872355,
+  "lng": -76.484639,
+  "label": "Brogue, Chanceford Township, York County, Pennsylvania, 17309, United States"
+ },
+ "PA|drums": {
+  "lat": 41.018139,
+  "lng": -75.994925,
+  "label": "Drums, Butler Township, Luzerne County, Pennsylvania, 18247, United States"
+ },
+ "PA|etters": {
+  "lat": 40.224591,
+  "lng": -76.898081,
+  "label": "Etters Bridge, Green Lane Drive, The Cliffs, Eberlys Mill, Lower Allen Township, Cumberland County, Pennsylvania, 17011, United States"
+ },
+ "PA|feasterville trevose": {
+  "lat": 40.148406,
+  "lng": -74.993473,
+  "label": "Feasterville-Trevose, Lower Southampton Township, Bucks County, Pennsylvania, 19053, United States"
+ },
+ "PA|greentown": {
+  "lat": 41.321755,
+  "lng": -75.305459,
+  "label": "Greentown, Greene Township, Pike County, Pennsylvania, 18426, United States"
+ },
+ "PA|lake ariel": {
+  "lat": 41.453975,
+  "lng": -75.382681,
+  "label": "Lake Ariel, Lake Township, Wayne County, Pennsylvania, 18436, United States"
+ },
+ "PA|liberty": {
+  "lat": 41.558497,
+  "lng": -77.10552,
+  "label": "Liberty borough, Tioga County, Pennsylvania (US Census)",
+  "corrected_by_hand": "The geocoder picked a same-name town elsewhere in the state; the station is on US-15 & SR-414"
+ },
+ "PA|middlebury center": {
+  "lat": 41.843684,
+  "lng": -77.27442,
+  "label": "Middlebury Center, Middlebury Township, Tioga County, Pennsylvania, 16935, United States"
+ },
+ "PA|monroeton": {
+  "lat": 41.712575,
+  "lng": -76.474665,
+  "label": "Monroeton, Monroe, Bradford County, Pennsylvania, 18832, United States"
+ },
+ "PA|newburg": {
+  "lat": 40.136985,
+  "lng": -77.554642,
+  "label": "Newburg borough, Cumberland County, Pennsylvania (US Census)",
+  "corrected_by_hand": "The geocoder picked a same-name town elsewhere in the state; the station is on I-76 (PA Turnpike)"
+ },
+ "PA|tafton": {
+  "lat": 41.404534,
+  "lng": -75.182953,
+  "label": "Tafton, Palmyra Township, Pike County, Pennsylvania, 18464, United States"
+ },
+ "PA|waterfall": {
+  "lat": 40.127583,
+  "lng": -78.062782,
+  "label": "Waterfall, Taylor Township, Fulton County, Pennsylvania, United States"
+ },
+ "SC|batesburg": {
+  "lat": 33.90792,
+  "lng": -81.547326,
+  "label": "Batesburg, Batesburg-Leesville, Lexington County, South Carolina, 29060, United States"
+ },
+ "SC|leesville": {
+  "lat": 33.916532,
+  "lng": -81.513437,
+  "label": "Leesville, Batesburg-Leesville, Lexington County, South Carolina, 29060, United States"
+ },
+ "SC|round o": {
+  "lat": 32.937115,
+  "lng": -80.540935,
+  "label": "Round O, Colleton County, South Carolina, 29474, United States"
+ },
+ "TN|antioch": {
+  "lat": 36.06006,
+  "lng": -86.672219,
+  "label": "Antioch, Nashville, Davidson County, Middle Tennessee, Tennessee, 37011, United States"
+ },
+ "TN|cedar grove": {
+  "lat": 35.817011,
+  "lng": -88.59561,
+  "label": "Cedar Grove, Carroll County, Tennessee",
+  "corrected_by_hand": "The geocoder picked a same-name town elsewhere in the state; the station is on I-40 exit 101"
+ },
+ "TN|denmark": {
+  "lat": 35.532855,
+  "lng": -89.003952,
+  "label": "Denmark, Madison County, West Tennessee, Tennessee, 38391, United States"
+ },
+ "TN|hartford": {
+  "lat": 35.816765,
+  "lng": -83.143207,
+  "label": "Hartford, Cocke County, East Tennessee, Tennessee, 37753, United States"
+ },
+ "TN|heiskell": {
+  "lat": 36.081816,
+  "lng": -84.053982,
+  "label": "Heiskell, Knox County, East Tennessee, Tennessee, 37849, United States"
+ },
+ "TN|hurricane mills": {
+  "lat": 35.971174,
+  "lng": -87.781969,
+  "label": "Hurricane Mills, Humphreys County, Middle Tennessee, Tennessee, 37078, United States"
+ },
+ "TN|joelton": {
+  "lat": 36.313108,
+  "lng": -86.865277,
+  "label": "Joelton, Nashville, Davidson County, Middle Tennessee, Tennessee, 37080, United States"
+ },
+ "TN|kodak": {
+  "lat": 35.974532,
+  "lng": -83.62684,
+  "label": "Kodak, Sevier County, East Tennessee, Tennessee, 37764, United States"
+ },
+ "TN|pioneer": {
+  "lat": 36.41758,
+  "lng": -84.314099,
+  "label": "Pioneer, Campbell County, East Tennessee, Tennessee, 37847, United States"
+ },
+ "TX|chappell hill": {
+  "lat": 30.141529,
+  "lng": -96.256719,
+  "label": "Chappell Hill, Washington County, Texas, 77426, United States"
+ },
+ "TX|hankamer": {
+  "lat": 29.858276,
+  "lng": -94.626862,
+  "label": "Hankamer, Chambers County, Texas, 77560, United States"
+ },
+ "TX|lenorah": {
+  "lat": 32.30456,
+  "lng": -101.876248,
+  "label": "Lenorah, Martin County, Texas, 79749, United States"
+ },
+ "TX|maxwell": {
+  "lat": 29.881897,
+  "lng": -97.795642,
+  "label": "Maxwell, Caldwell County, Texas, 78656, United States"
+ },
+ "TX|orla": {
+  "lat": 31.825015,
+  "lng": -103.90901,
+  "label": "Orla, Reeves County, Texas, 79770, United States"
+ },
+ "TX|roans prairie": {
+  "lat": 30.583655,
+  "lng": -95.943324,
+  "label": "Roans Prairie, Grimes County, Texas, 77875, United States"
+ },
+ "TX|wall": {
+  "lat": 31.374346,
+  "lng": -100.30366,
+  "label": "Wall, Tom Green County, Texas, 76957, United States"
+ },
+ "VA|chesterfield": {
+  "lat": 37.385998,
+  "lng": -77.578509,
+  "label": "Chesterfield County, Virginia, United States"
+ },
+ "VA|clear brook": {
+  "lat": 39.256491,
+  "lng": -78.096111,
+  "label": "Clear Brook, Stephenson, Frederick County, Virginia, 22624, United States"
+ },
+ "VA|cross junction": {
+  "lat": 39.320378,
+  "lng": -78.293338,
+  "label": "Cross Junction, Frederick County, Virginia, 22625, United States"
+ },
+ "VA|doswell": {
+  "lat": 37.86014,
+  "lng": -77.464149,
+  "label": "Doswell, Hanover County, Virginia, 23047, United States"
+ },
+ "VA|gladstone": {
+  "lat": 37.546809,
+  "lng": -78.849462,
+  "label": "Gladstone, Nelson County, Virginia, United States"
+ },
+ "VA|gum spring": {
+  "lat": 37.775526,
+  "lng": -77.896811,
+  "label": "Gum Spring, Louisa County, Virginia, 23065, United States"
+ },
+ "VA|henrico": {
+  "lat": 37.513119,
+  "lng": -77.346508,
+  "label": "Henrico County, Virginia, United States"
+ },
+ "VA|lambsburg": {
+  "lat": 36.585408,
+  "lng": -80.761182,
+  "label": "Lambsburg, Carroll County, Virginia, 24351, United States"
+ },
+ "VA|lanexa": {
+  "lat": 37.423757,
+  "lng": -76.901075,
+  "label": "Lanexa, New Kent County, Virginia, 23089, United States"
+ },
+ "VA|providence forge": {
+  "lat": 37.442426,
+  "lng": -77.043958,
+  "label": "Providence Forge, New Kent County, Virginia, 23140, United States"
+ },
+ "VA|quinton": {
+  "lat": 37.532789,
+  "lng": -77.115445,
+  "label": "Quinton, New Kent County, Virginia, 23124, United States"
+ },
+ "VA|raphine": {
+  "lat": 37.937355,
+  "lng": -79.23281,
+  "label": "Raphine, Rockbridge County, Virginia, 24472, United States"
+ },
+ "VA|rockville": {
+  "lat": 37.725978,
+  "lng": -77.678324,
+  "label": "Rockville, Hanover County, Virginia, 23146, United States"
+ },
+ "VA|rosedale": {
+  "lat": 36.959278,
+  "lng": -81.931235,
+  "label": "Rosedale, Russell County, Virginia, 24280, United States"
+ },
+ "VA|ruther glen": {
+  "lat": 37.940875,
+  "lng": -77.461865,
+  "label": "Ruther Glen, Caroline County, Virginia, 22546, United States"
+ },
+ "VA|skippers": {
+  "lat": 36.611817,
+  "lng": -77.546646,
+  "label": "Skippers, Greensville County, Virginia, 23879, United States"
+ },
+ "VA|townsend": {
+  "lat": 37.184981,
+  "lng": -75.958473,
+  "label": "Townsend, Northampton County, Virginia, 23443, United States"
+ },
+ "VA|troy": {
+  "lat": 37.950974,
+  "lng": -78.246393,
+  "label": "Troy, Fluvanna County, Virginia, 22974, United States"
+ },
+ "VA|woodford": {
+  "lat": 38.113189,
+  "lng": -77.408871,
+  "label": "Woodford, Caroline County, Virginia, 22580, United States"
+ },
+ "WI|colgate": {
+  "lat": 43.19283,
+  "lng": -88.206774,
+  "label": "Colgate, Village of Lisbon, Waukesha County, Wisconsin, 53017, United States"
+ },
+ "WI|franksville": {
+  "lat": 42.760019,
+  "lng": -87.913413,
+  "label": "Franksville, Caledonia, Racine County, Wisconsin, 53406, United States"
+ },
+ "WI|larsen": {
+  "lat": 44.19165,
+  "lng": -88.623999,
+  "label": "Larsen, Town of Clayton, Winnebago County, Wisconsin, 54947, United States"
+ },
+ "WV|ivydale": {
+  "lat": 38.535655,
+  "lng": -81.03483,
+  "label": "Ivydale, Clay County, West Virginia",
+  "corrected_by_hand": "The geocoder picked a same-name town elsewhere in the state; the station is on I-79 exit 40 & SR-16"
+ },
+ "WV|kearneysville": {
+  "lat": 39.388156,
+  "lng": -77.885552,
+  "label": "Kearneysville, Jefferson County, West Virginia, 25430, United States"
+ },
+ "WV|mount nebo": {
+  "lat": 38.200111,
+  "lng": -80.851208,
+  "label": "Mount Nebo, Nicholas County, West Virginia",
+  "corrected_by_hand": "The geocoder picked a same-name town elsewhere in the state; the station is on US-19 & SR-129"
+ },
+ "WV|teays": {
+  "lat": 38.449426,
+  "lng": -81.940537,
+  "label": "Teays Valley, Putnam County, West Virginia, 25560, United States"
+ }
+}
