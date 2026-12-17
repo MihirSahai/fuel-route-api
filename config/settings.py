@@ -73,3 +73,10 @@ ONLINE_GEOCODING_ENABLED = env_bool("ONLINE_GEOCODING_ENABLED", True)
 ROUTING_CONNECT_TIMEOUT_SECONDS = float(os.environ.get("ROUTING_CONNECT_TIMEOUT_SECONDS", "5"))
 ROUTING_READ_TIMEOUT_SECONDS = float(os.environ.get("ROUTING_READ_TIMEOUT_SECONDS", "25"))
 MAX_EXTERNAL_CALLS = 3  # the brief: "one call is ideal, two or three is acceptable"
+
+# --- Fuel model (spec 00 and spec 04) ---
+TANK_RANGE_MILES = 500.0  # the brief: "maximum range of 500 miles"
+MILES_PER_GALLON = 10.0  # the brief: "10 miles per gallon"
+# Charged per stop while choosing stops (about 15 minutes of driver time), so the plan doesn't stop to
+# save a few cents. Not part of the fuel cost reported. A request may override it; 0 = cheapest fuel bill.
+DEFAULT_STOP_COST_USD = float(os.environ.get("DEFAULT_STOP_COST_USD", "10"))
