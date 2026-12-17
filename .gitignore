@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local data and secrets
+db.sqlite3
+.env
+
+# Private prep material, not part of the submission
+notes/
+SPOTTER_TAKEHOME_SPEC.md
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
